@@ -270,7 +270,7 @@ function budg(){
 /* ================= MORE ================= */
 function fxtab(){
  var x=DATA.fx||{},live=x.live_rate||0,tgt=x.target_rate||0;
- return (DATA.send?'<div><b>'+DATA.send.head+'</b> '+DATA.send.why+'</div>':'')+(asof('fx')?'<div>'+asof('fx')+'</div>':'')+row('Rate now','',amt('฿'+live.toFixed(2)+' per $1'))+row('Your target',tgt&&x.target_days!=null?'from '+x.target_days+' day'+(x.target_days==1?'':'s')+' of rates this year'+(x.target_days<30?'. Not reliable yet: too few days.':''):'',amt(tgt?'฿'+tgt.toFixed(2):'none set'),tgt&&x.target_days<30?'old':'')+
+ return (DATA.send?'<div><b>'+DATA.send.head+'</b> '+DATA.send.why+'</div>':'')+(asof('fx')?'<div>'+asof('fx')+'</div>':'')+row('Rate now','',amt('฿'+live.toFixed(2)+' per $1'))+row('Your target',tgt&&x.target_basis?x.target_basis.label+(x.target_basis.days?' ('+x.target_basis.days+' days)'+(x.target_basis.thin?'. Some years have few rates.':''):''):'',amt(tgt?'฿'+tgt.toFixed(2):'none set'),tgt&&x.target_basis&&x.target_basis.thin?'old':'')+
   (DATA.own_transfers||[]).map(function(u){return row('<b>'+u.date+'</b> '+u.label,u.note||'','');}).join('');
 }
 function free(){
