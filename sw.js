@@ -2,7 +2,7 @@
 // Shell (index.html / navigations) + data (.enc): NETWORK-FIRST — always the
 // latest when online, cached fallback when offline. So a UI edit just needs a
 // push + reopen; no version bump required. Icons/manifest: cache-first.
-const C = 'money-v3';
+const C = 'money-v4';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   const isShell = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
-  const isData = url.pathname.endsWith('EXPN-state-dashboard.enc');
+  const isData = url.pathname.endsWith('cash.enc');
 
   if (isShell || isData) {
     // network-first with cache fallback
